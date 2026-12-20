@@ -1,0 +1,86 @@
+name: Publish site with claims snapshot
+
+# Builds claims.json + detonations.json with the ALCHEMY_API_KEY secret, then publishes the
+# site to GitHub Pages. Same pattern as Swamp Swap.
+#
+# Until the repo variable PAGES_LIVE is set to "true":
+#   - scheduled runs are skipped
+#   - the snapshot is built and checked, but nothing is published
+on:
+  schedule:
+    # :23 and :53 past each hour (UTC), away from GitHub's busy top-of-hour.
+    - cron: "23,53 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch: # adds a "Run workflow" button
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name != 'schedule' || vars.PAGES_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Prepare site folder
+        run: |
+          mkdir -p _site
+          shopt -s nullglob
+          cp *.html *.js *.css _site/ 2>/dev/null || true
+          rm -f _site/snapshot.mjs
+          [ -d icons ] && cp -r icons _site/
+          # Start from the published snapshot so each run only scans new blocks.
+          for base in "https://toonz-toolz.onehundred8.com" "https://evstephent.github.io/toonz-tools"; do
+            if curl -fsSL "$base/claims.json" -o _site/claims.json; then
+              curl -fsSL "$base/detonations.json" -o _site/detonations.json || true
+              echo "Starting from snapshot at $base"; break
+            fi
+            rm -f _site/claims.json
+          done
+
+      - name: Update claims and detonation snapshots
+        env:
+          ALCHEMY_API_KEY: ${{ secrets.ALCHEMY_API_KEY }}
+        run: node snapshot.mjs _site | tee snapshot.log
+
+      - name: Summary
+        run: |
+          {
+            echo '### Snapshot'
+            echo '```'
+            cat snapshot.log
+            echo '```'
+            node -e 'const c=require("./_site/claims.json");console.log(`Reference Toonz: `+[943,2241,6950,1988].map(i=>`${i} ${c.claimed[i]?"claimed (contract "+c.claimed[i]+")":"unclaimed"}`).join(" · "))'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/configure-pages@v5
+        if: vars.PAGES_LIVE == 'true'
+
+      - uses: actions/upload-pages-artifact@v4
+        if: vars.PAGES_LIVE == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: vars.PAGES_LIVE == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
