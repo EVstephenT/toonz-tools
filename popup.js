@@ -452,7 +452,7 @@ function checkDetIndex() {
       const when = age < 60 ? `${age}m ago` : age < 1440 ? `${Math.round(age/60)}h ago` : `${Math.round(age/1440)}d ago`;
       document.getElementById('det-index-meta').textContent =
         `Index covers ${response.data.fetched?.toLocaleString() || '—'} tokens · built ${when}`;
-      document.getElementById('build-det-index-btn').textContent = '↺ REBUILD DETONATION INDEX';
+      document.getElementById('build-det-index-btn').textContent = '↺ RELOAD DETONATION INDEX';
     }
   });
 }
@@ -483,7 +483,7 @@ document.getElementById('build-det-index-btn').addEventListener('click', () => {
       return;
     }
     detIndexReady = true;
-    document.getElementById('build-det-index-btn').textContent = '↺ REBUILD DETONATION INDEX';
+    document.getElementById('build-det-index-btn').textContent = '↺ RELOAD DETONATION INDEX';
     const meta = document.getElementById('det-index-meta');
     meta.textContent = `Index covers ${response.data.fetched?.toLocaleString() || '—'} tokens · just built`;
   });

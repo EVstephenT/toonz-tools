@@ -59,7 +59,7 @@
     <!-- Detonation Index — always first -->
     <div class="dyn-section">
       <div class="dyn-section-label"><span class="det-red">DETONATION INDEX</span></div>
-      <div class="dyn-bulk-hint" id="det-index-hint">One-time scan of all <span class="det-red">Detonated Toonz</span>. Stored locally for instant lookups. Required for Token Check <span class="det-red">detonation</span> status.</div>
+      <div class="dyn-bulk-hint" id="det-index-hint">Every <span class="det-red">Detonated Toon</span>, matched to the OG Toon it came from. Refreshed daily from the blockchain — loads instantly.</div>
       <div class="det-index-meta" id="det-index-meta"></div>
       <button id="build-det-index-btn" class="btn-det-index">BUILD DETONATION INDEX</button>
       <div id="det-index-loading" class="loading-state hidden">
@@ -79,7 +79,7 @@
     <div class="dyn-intro">
       <div class="dyn-intro-icon">⛓️</div>
       <div class="dyn-intro-text">
-        Claim status is read <strong>directly from the GM GN Industries smart contract</strong> on Ethereum — no third-party database, works forever. Results may differ from third-party sites that use off-chain data.
+        Claim status comes from the Ethereum blockchain: every Claim event from <strong>both</strong> GM GN Industries contracts, refreshed every 30 minutes, plus a live on-chain check for any Toon still showing unclaimed. Results may differ from sites that use an older snapshot.
       </div>
     </div>
 
@@ -142,14 +142,14 @@
     <!-- Full Scan launcher -->
     <div class="dyn-section">
       <div class="dyn-section-label">FULL COLLECTION SCAN</div>
-      <div class="dyn-bulk-hint">Check all 8,888 tokens on-chain and cross-reference live listings. Opens in a new tab. Estimated time: 3–6 minutes.</div>
+      <div class="dyn-bulk-hint">Check all 8,888 Toonz against every on-chain claim and cross-reference live OpenSea listings. Opens in a new tab. Takes about 30 seconds.</div>
       <button id="open-fullscan-btn" class="btn-fullscan">🔍 LAUNCH FULL SCAN</button>
     </div>
 
   </section>
 
   <footer>
-    <span>Captain's Toonz Tools v2.0 · <a href="https://etherscan.io/address/0x4D7d2e237D64d1484660b55c0A4cC092fa5e6716" target="_blank">Etherscan ↗</a></span>
+    <span>Captain's Toonz Tools · Website · <a href="https://etherscan.io/address/0x4D7d2e237D64d1484660b55c0A4cC092fa5e6716" target="_blank">Etherscan ↗</a></span>
     <span>|</span>
     <span><a href="https://opensea.io/collection/degentoonz-collection" target="_blank">OpenSea ↗</a></span>
   </footer>
