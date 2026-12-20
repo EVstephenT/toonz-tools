@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Captain's Toonz Tools — Full Scan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #060e0e;
+      --surface: #0d1a1a;
+      --surface2: #112020;
+      --border: #1e3535;
+      --teal: #4ecdc4;
+      --teal-dark: #2a9d8f;
+      --teal-glow: rgba(78,205,196,0.2);
+      --accent: #ff3c6e;
+      --accent2: #ffcc00;
+      --accent3: #00e5ff;
+      --text: #e8f8f7;
+      --text-muted: #5a8a88;
+      --green: #00ff87;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body: 'Space Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 12px;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: linear-gradient(135deg, #071515 0%, #0d2525 60%, #071a1a 100%);
+      border-bottom: 2px solid var(--teal);
+      box-shadow: 0 2px 24px rgba(78,205,196,0.15);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-toon {
+      width: 52px;
+      height: 52px;
+      border-radius: 10px;
+      border: 2px solid var(--teal);
+      object-fit: cover;
+      box-shadow: 0 0 14px rgba(78,205,196,0.4);
+      flex-shrink: 0;
+    }
+
+    .header-toon-profile {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      border: 1px solid var(--teal-dark);
+      object-fit: cover;
+      opacity: 0.75;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 6px rgba(78,205,196,0.3));
+      transform: scaleX(-1);
+    }
+
+    .header-title-top {
+      font-family: var(--font-display);
+      font-size: 20px;
+      color: var(--teal);
+      letter-spacing: 3px;
+      line-height: 1;
+      text-shadow: 0 0 16px rgba(78,205,196,0.5);
+    }
+
+    .header-title-bottom {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--accent2);
+      letter-spacing: 2px;
+      line-height: 1;
+      text-shadow: 0 0 12px rgba(255,204,0,0.3);
+    }
+
+    .header-sub {
+      font-size: 8px;
+      color: var(--text-muted);
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ── CONTROLS ── */
+    .controls {
+      padding: 16px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 14px;
+      letter-spacing: 2px;
+      padding: 10px 20px;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--teal-dark);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--teal); color: #060e0e; transform: translateY(-1px); box-shadow: 0 4px 14px rgba(78,205,196,0.35); }
+    .btn-primary:disabled { background: #555; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-secondary {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .btn-secondary:hover { color: var(--teal); border-color: var(--teal); }
+    .btn-secondary:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .btn-stop {
+      background: rgba(255,60,110,0.12);
+      border: 1px solid rgba(255,60,110,0.35);
+      color: var(--accent);
+    }
+    .btn-stop:hover { background: rgba(255,60,110,0.22); }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .filter-label {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    select {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 11px;
+      padding: 6px 10px;
+      outline: none;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-section {
+      padding: 12px 24px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      border-left: 3px solid var(--teal);
+      display: none;
+    }
+    .progress-section.visible { display: block; }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .progress-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      letter-spacing: 2px;
+      color: var(--teal);
+    }
+
+    .progress-stats {
+      display: flex;
+      gap: 20px;
+      font-size: 10px;
+    }
+
+    .progress-stat { color: var(--text-muted); }
+    .progress-stat span { color: var(--text); font-weight: 700; }
+    .progress-stat.green span { color: var(--green); }
+    .progress-stat.yellow span { color: var(--accent2); }
+
+    .progress-bar-track {
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal-dark), var(--teal), var(--accent2));
+      border-radius: 3px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    .progress-phase {
+      font-size: 9px;
+      color: var(--text-muted);
+      letter-spacing: 1px;
+    }
+
+    /* ── SUMMARY BAR ── */
+    .summary-bar {
+      display: none;
+      padding: 10px 24px;
+      background: var(--surface);
+      border-bottom: 2px solid var(--teal-dark);
+      gap: 24px;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 2px 12px rgba(78,205,196,0.08);
+    }
+    .summary-bar.visible { display: flex; }
+
+    .summary-stat {
+      text-align: center;
+    }
+    .summary-num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      line-height: 1;
+    }
+    .summary-num.green { color: var(--green); }
+    .summary-num.yellow { color: var(--accent2); }
+    .summary-num.cyan { color: var(--teal); }
+    .summary-num.red { color: var(--accent); }
+    .summary-sub { font-size: 8px; color: var(--text-muted); letter-spacing: 1px; margin-top: 2px; }
+
+    .summary-actions { margin-left: auto; display: flex; gap: 8px; }
+
+    /* ── TABLE ── */
+    .table-wrap {
+      padding: 0 24px 24px;
+      overflow-x: auto;
+    }
+
+    .table-scroll {
+      max-height: calc(100vh - 280px);
+      overflow-y: auto;
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      margin-top: 16px;
+    }
+
+    thead { position: sticky; top: 0; z-index: 10; }
+
+    th {
+      background: var(--surface2);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--teal-dark);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    th:hover { color: var(--teal); }
+    th.sorted { color: var(--teal); }
+    th .sort-arrow { margin-left: 4px; opacity: 0.5; }
+    th.sorted .sort-arrow { opacity: 1; }
+
+    td {
+      padding: 8px 12px;
+      border-bottom: 1px solid rgba(42,42,69,0.5);
+      vertical-align: middle;
+    }
+
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .token-id-cell {
+      font-weight: 700;
+      color: var(--accent2);
+      font-family: var(--font-display);
+      font-size: 14px;
+    }
+
+    .listed-pill {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 9px;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+    .listed-pill.listed {
+      background: rgba(78,205,196,0.1);
+      color: var(--teal);
+      border: 1px solid rgba(78,205,196,0.3);
+    }
+    .listed-pill.not-listed {
+      background: rgba(112,112,160,0.1);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .price-cell {
+      font-weight: 700;
+      color: var(--green);
+    }
+    .price-cell.no-price { color: var(--text-muted); }
+
+    .marketplace-cell {
+      font-size: 9px;
+      color: var(--text-muted);
+    }
+
+    .link-cell a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 9px;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      margin-right: 4px;
+      transition: all 0.15s;
+    }
+    .link-cell a:hover { color: var(--teal); border-color: var(--teal); }
+
+    /* empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 24px;
+      color: var(--text-muted);
+    }
+    .empty-icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-title { font-family: var(--font-display); font-size: 20px; letter-spacing: 2px; margin-bottom: 8px; color: var(--text); }
+    .empty-sub { font-size: 11px; line-height: 1.6; }
+
+    /* loading rows */
+    .skeleton-row td { opacity: 0.3; }
+    @keyframes pulse { 0%,100%{opacity:0.3} 50%{opacity:0.6} }
+    .skeleton-row { animation: pulse 1.5s ease-in-out infinite; }
+
+    /* Thumbnails */
+    .toon-thumb {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+      flex-shrink: 0;
+      background: var(--surface2);
+    }
+
+    /* Copy ID button */
+    .copy-id-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 10px;
+      padding: 0 3px;
+      vertical-align: middle;
+      transition: color 0.15s;
+    }
+    .copy-id-btn:hover { color: var(--teal); }
+
+    /* Refresh button */
+    .btn-refresh {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-size: 10px;
+      padding: 4px 10px;
+      transition: all 0.2s;
+      letter-spacing: 1px;
+    }
+    .btn-refresh:hover { border-color: var(--teal); color: var(--teal); }
+  </style>
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="icons/toon943.png" alt="Toon 943" class="header-toon" />
+    <div>
+      <div class="header-title-top">CAPTAIN'S TOONZ TOOLS</div>
+      <div class="header-title-bottom">FULL COLLECTION SCAN</div>
+      <div class="header-sub">ALL 8,888 TOKENS · LIVE BLOCKCHAIN DATA · Created by <a href="https://x.com/108stitchesNFT" target="_blank" style="color:var(--teal);text-decoration:none;">108stitches</a></div>
+    </div>
+    <img src="icons/toon943profile.png" alt="Toon 943 Profile" class="header-toon-profile" />
+  </div>
+  <div class="header-right" id="header-controls" style="display:none;">
+    <button class="btn btn-primary" id="start-btn-header">RESCAN</button>
+    <button class="btn btn-stop hidden" id="stop-btn-header">STOP</button>
+  </div>
+</header>
+
+<!-- Progress -->
+<div class="progress-section" id="progress-section">
+  <div class="progress-header">
+    <div class="progress-label" id="progress-label">SCANNING CLAIM STATUS...</div>
+    <div class="progress-stats">
+      <div class="progress-stat">Checked: <span id="prog-checked">0</span> / 8,888</div>
+      <div class="progress-stat green">Unclaimed: <span id="prog-unclaimed">0</span></div>
+      <div class="progress-stat yellow">Listed: <span id="prog-listed">0</span></div>
+    </div>
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill" id="progress-bar"></div>
+  </div>
+  <div class="progress-phase" id="progress-phase">Initializing...</div>
+</div>
+
+<!-- Controls & Filters -->
+<div class="controls">
+  <div class="filter-group">
+    <span class="filter-label">SHOW:</span>
+    <select id="filter-listing">
+      <option value="all">All Unclaimed</option>
+      <option value="listed">Listed Only</option>
+      <option value="unlisted">Unlisted Only</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">SORT:</span>
+    <select id="sort-select">
+      <option value="id-asc">Token ID ↑</option>
+      <option value="id-desc">Token ID ↓</option>
+      <option value="price-asc">Price ↑</option>
+      <option value="price-desc">Price ↓</option>
+      <option value="date-desc">Listed Date ↓ (newest)</option>
+      <option value="date-asc">Listed Date ↑ (oldest)</option>
+      <option value="lastsale-desc">Last Sale ↓</option>
+      <option value="lastsale-asc">Last Sale ↑</option>
+    </select>
+  </div>
+  <div class="filter-group">
+    <span class="filter-label">SEARCH:</span>
+    <input type="number" id="search-id" placeholder="Token ID..." style="background:var(--surface2);border:1px solid var(--border);border-radius:5px;color:var(--text);font-family:var(--font-body);font-size:11px;padding:6px 10px;outline:none;width:110px;" />
+  </div>
+</div>
+
+<!-- Summary -->
+<div class="summary-bar" id="summary-bar">
+  <div class="summary-stat">
+    <div class="summary-num" id="sum-total">—</div>
+    <div class="summary-sub">TOTAL UNCLAIMED</div>
+  </div>
+  <div class="summary-stat">
+    <div class="summary-num cyan" id="sum-listed">—</div>
+    <div class="summary-sub">LISTED FOR SALE</div>
+  </div>
+  <div class="summary-stat">
+    <div class="summary-num green" id="sum-floor">—</div>
+    <div class="summary-sub">LOWEST UNCLAIMED PRICE</div>
+  </div>
+  <div class="summary-stat">
+    <div class="summary-num yellow" id="sum-pct">—</div>
+    <div class="summary-sub">% OF SUPPLY UNCLAIMED</div>
+  </div>
+  <div class="summary-actions">
+    <button class="btn btn-secondary" id="export-csv-btn">⬇ EXPORT CSV</button>
+    <button class="btn btn-secondary" id="copy-ids-btn">📋 COPY IDS</button>
+  </div>
+</div>
+
+<!-- Table -->
+<div class="table-wrap">
+  <div id="empty-state" class="empty-state">
+    <div class="empty-icon">🧨</div>
+    <div class="empty-title">READY TO SCAN</div>
+    <div class="scan-btns" style="display:flex;gap:12px;justify-content:center;margin:16px 0;">
+      <button class="btn btn-primary" id="start-btn">START SCAN</button>
+      <button class="btn btn-stop hidden" id="stop-btn">STOP</button>
+    </div>
+    <div class="empty-sub">
+      Checks all 8,888 tokens on-chain using the GM GN Industries smart contract.<br>
+      Listing prices are fetched live from OpenSea.<br><br>
+      <span style="color:var(--accent2)">Estimated time: about 1 minute or less</span>
+    </div>
+  </div>
+
+  <table id="results-table" style="display:none">
+    <thead>
+      <tr>
+        <th data-sort="id">TOKEN ID <span class="sort-arrow">↕</span></th>
+        <th>LISTING STATUS</th>
+        <th data-sort="price">LIST PRICE <span class="sort-arrow">↕</span></th>
+        <th data-sort="lastsale">LAST SALE <span class="sort-arrow">↕</span></th>
+        <th data-sort="date">LISTED DATE <span class="sort-arrow">↕</span></th>
+        <th>MARKETPLACE</th>
+        <th>LINKS</th>
+      </tr>
+    </thead>
+    <tbody id="results-tbody"></tbody>
+  </table>
+    </div>
+  </div>
+
+<script src="web-shim.js"></script>
+<script src="fullscan.js"></script>
+</body>
+</html>

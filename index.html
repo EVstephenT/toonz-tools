@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain's Toonz Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="popup.css" />
+  <link rel="icon" type="image/png" href="icons/icon48.png" />
+  <style>/* website: center the extension layout */ body{width:auto;max-width:480px;margin:0 auto;min-height:100vh;}</style>
+</head>
+<body>
+  <div class="noise"></div>
+
+  <header>
+    <div class="logo-row">
+      <img src="icons/toon943.png" alt="Toon 943" class="header-toon" />
+      <div class="logo-text">
+        <span class="logo-title">CAPTAIN'S</span>
+        <span class="logo-title2">TOONZ TOOLS</span>
+        <span class="logo-sub">Created by <a href="https://x.com/108stitchesNFT" target="_blank" class="header-credit-link">108stitches</a></span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="collection">STATS</button>
+    <button class="tab" data-tab="dynamite">🧨 CLAIM/DETONATION <svg class="tnt-radioactive" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="13" height="13" style="vertical-align:middle;margin-left:1px;"><circle cx="12" cy="12" r="11" fill="none" stroke="#39ff14" stroke-width="1.5"/><circle cx="12" cy="12" r="2.5" fill="#39ff14"/><path d="M12 9.5 L9 5 A7.5 7.5 0 0 0 6 9.5 Z" fill="#39ff14" opacity="0.9"/><path d="M12 9.5 L15 5 A7.5 7.5 0 0 1 18 9.5 Z" fill="#39ff14" opacity="0.9"/><path d="M12 14.5 L7 19 A7.5 7.5 0 0 0 17 19 Z" fill="#39ff14" opacity="0.9"/><circle cx="12" cy="12" r="2" fill="#39ff14"/><circle cx="12" cy="12" r="1" fill="#060e0e"/></svg></button>
+  </nav>
+
+  <!-- STATS TAB -->
+  <section class="tab-content active" id="tab-collection">
+    <div style="display:flex;gap:8px;">
+      <button id="load-stats-btn" class="btn-primary full-width">LOAD COLLECTION STATS</button>
+      <button id="refresh-stats-btn" class="btn-secondary" style="display:none;white-space:nowrap;padding:8px 12px;" title="Refresh Stats">↺ REFRESH</button>
+    </div>
+    <div id="stats-loading" class="loading-state hidden">
+      <div class="spinner"></div><span>Fetching collection data...</span>
+    </div>
+    <div id="stats-error" class="error-state hidden"></div>
+
+    <!-- Degen Toonz stats -->
+    <div id="stats-degen" class="hidden">
+      <div class="stats-collection-label">DEGEN TOONZ</div>
+      <div class="stats-grid" id="stats-grid-degen"></div>
+    </div>
+
+    <!-- Detonated Toonz stats -->
+    <div id="stats-detonated" class="hidden">
+      <div class="stats-collection-label detonated"><span class="det-red">DETONATED TOONZ</span></div>
+      <div class="stats-grid" id="stats-grid-detonated"></div>
+    </div>
+  </section>
+
+  <!-- CLAIM/DETONATION TAB -->
+  <section class="tab-content" id="tab-dynamite">
+
+    <!-- Detonation Index — always first -->
+    <div class="dyn-section">
+      <div class="dyn-section-label"><span class="det-red">DETONATION INDEX</span></div>
+      <div class="dyn-bulk-hint" id="det-index-hint">One-time scan of all <span class="det-red">Detonated Toonz</span>. Stored locally for instant lookups. Required for Token Check <span class="det-red">detonation</span> status.</div>
+      <div class="det-index-meta" id="det-index-meta"></div>
+      <button id="build-det-index-btn" class="btn-det-index">BUILD DETONATION INDEX</button>
+      <div id="det-index-loading" class="loading-state hidden">
+        <div class="spinner"></div>
+        <div>
+          <div id="det-index-status">Starting...</div>
+          <div class="trait-build-progress-track"><div class="trait-build-progress-fill" id="det-index-bar"></div></div>
+          <div id="det-index-pct" style="font-size:9px;color:var(--text-muted);margin-top:3px;">0 / 2,966</div>
+        </div>
+      </div>
+      <div id="det-index-error" class="error-state hidden"></div>
+    </div>
+
+    <div class="dyn-divider"></div>
+
+    <!-- GM GN contract info -->
+    <div class="dyn-intro">
+      <div class="dyn-intro-icon">⛓️</div>
+      <div class="dyn-intro-text">
+        Claim status is read <strong>directly from the GM GN Industries smart contract</strong> on Ethereum — no third-party database, works forever. Results may differ from third-party sites that use off-chain data.
+      </div>
+    </div>
+
+    <div class="dyn-divider"></div>
+
+    <!-- Single Token Check -->
+    <div class="dyn-section">
+      <div class="dyn-section-label">SET CHECK — <span style="color:var(--accent2);">OG TOONZ</span></div>
+      <div class="dyn-bulk-hint">Look up any <span style="color:var(--accent2);">OG Toon</span> to see its image, last sale, and the <span class="det-red">Detonation</span> Status.</div>
+      <div class="search-row">
+        <input type="number" id="dyn-single-input" placeholder="OG Toon ID (e.g. 943)" min="0" max="8887" />
+        <button id="dyn-single-btn" class="btn-primary">CHECK</button>
+      </div>
+      <div id="dyn-single-loading" class="loading-state hidden">
+        <div class="spinner"></div><span id="dyn-single-status">Checking...</span>
+      </div>
+      <div id="dyn-single-error" class="error-state hidden"></div>
+      <div id="dyn-single-result" class="hidden"></div>
+    </div>
+
+
+    <div class="dyn-divider"></div>
+
+    <!-- Set Check -->
+    <div class="dyn-section">
+      <div class="dyn-section-label">SET CHECK — <span class="det-red">DETONATED TOONZ</span></div>
+      <div class="dyn-bulk-hint">Look up any <span class="det-red">Detonated Toon</span> to see its image, last sale, and the OG Toon it was created from.</div>
+      <div class="search-row">
+        <input type="number" id="setcheck-input" placeholder="Detonated Toon ID" min="0" />
+        <button id="setcheck-btn" class="btn-primary">LOOK UP</button>
+      </div>
+      <div id="setcheck-loading" class="loading-state hidden">
+        <div class="spinner"></div><span>Fetching <span class="det-red">Detonated Toon</span>...</span>
+      </div>
+      <div id="setcheck-error" class="error-state hidden"></div>
+      <div id="setcheck-result" class="hidden"></div>
+    </div>
+
+
+    <div class="dyn-divider"></div>
+
+    <!-- Wallet Toonz Check -->
+    <div class="dyn-section">
+      <div class="dyn-section-label">WALLET TOONZ CHECK</div>
+      <div class="dyn-bulk-hint">Enter an ETH wallet address to find all Toonz it holds and check their dynamite claim status.</div>
+      <div class="search-row">
+        <input type="text" id="wallet-input" placeholder="0x... wallet address" style="font-size:10px;" />
+        <button id="wallet-scan-btn" class="btn-primary">SCAN</button>
+      </div>
+      <div id="wallet-loading" class="loading-state hidden">
+        <div class="spinner"></div><span id="wallet-status">Scanning wallet...</span>
+      </div>
+      <div id="wallet-error" class="error-state hidden"></div>
+      <div id="wallet-result" class="hidden"></div>
+    </div>
+
+
+    <div class="dyn-divider"></div>
+
+    <!-- Full Scan launcher -->
+    <div class="dyn-section">
+      <div class="dyn-section-label">FULL COLLECTION SCAN</div>
+      <div class="dyn-bulk-hint">Check all 8,888 tokens on-chain and cross-reference live listings. Opens in a new tab. Estimated time: 3–6 minutes.</div>
+      <button id="open-fullscan-btn" class="btn-fullscan">🔍 LAUNCH FULL SCAN</button>
+    </div>
+
+  </section>
+
+  <footer>
+    <span>Captain's Toonz Tools v2.0 · <a href="https://etherscan.io/address/0x4D7d2e237D64d1484660b55c0A4cC092fa5e6716" target="_blank">Etherscan ↗</a></span>
+    <span>|</span>
+    <span><a href="https://opensea.io/collection/degentoonz-collection" target="_blank">OpenSea ↗</a></span>
+  </footer>
+
+  <script src="web-shim.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
