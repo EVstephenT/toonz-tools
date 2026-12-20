@@ -27,7 +27,16 @@ function loadClaims(fresh = false) {
   return claimsPromise;
 }
 
-async function loadDetonations(fresh = false) {
+let detPromise = null;
+function loadDetonations(fresh = false) {
+  if (!detPromise || fresh) {
+    detPromise = fetchDetonations(fresh);
+    detPromise.catch(() => { detPromise = null; });
+  }
+  return detPromise;
+}
+
+async function fetchDetonations(fresh) {
   const r = await fetch("detonations.json", { cache: fresh ? "reload" : "no-cache" });
   if (!r.ok) throw new Error(`Detonation index unavailable (${r.status})`);
   const d = await r.json();
